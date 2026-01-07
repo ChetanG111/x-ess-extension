@@ -1,0 +1,446 @@
+:root {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  color-scheme: dark;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: #000000;
+  color: #e7e9ea;
+  height: 100vh;
+  width: 100%;
+  overflow: hidden;
+}
+
+#app {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  border-left: 1px solid #2f3336;
+  /* Preserve the border visual */
+  box-sizing: border-box;
+}
+
+/* Collapsed State Helper (handled via JS toggling class on #app) */
+#app.collapsed {
+  /* Width itself is controlled by iframe resize, handles internal visibility */
+}
+
+/* Hide elements when collapsed */
+#app.collapsed .header-text,
+#app.collapsed .tab-text,
+#app.collapsed .main-content {
+  display: none;
+}
+
+/* Header */
+.header {
+  height: 53px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 16px;
+  border-bottom: 1px solid #2f3336;
+  font-weight: 700;
+  font-size: 18px;
+  white-space: nowrap;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+#app.collapsed .header {
+  padding: 0;
+  justify-content: center;
+}
+
+.toggle-btn {
+  background: none;
+  border: none;
+  color: #e7e9ea;
+  cursor: pointer;
+  padding: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+}
+
+.toggle-btn:hover {
+  background-color: #181818;
+}
+
+/* Main Content */
+.main-content {
+  flex: 1;
+  padding: 0;
+  /* Views handle their padding */
+  overflow-y: auto;
+}
+
+.placeholder-text {
+  color: #71767b;
+  text-align: center;
+  margin-top: 40px;
+  font-size: 14px;
+}
+
+/* Footer / Tabs */
+.footer {
+  height: 53px;
+  border-top: 1px solid #2f3336;
+  display: flex;
+  flex-shrink: 0;
+}
+
+#app.collapsed .footer {
+  flex-direction: column;
+  height: auto;
+  border-top: none;
+}
+
+.tab {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: #71767b;
+  transition: background-color 0.2s;
+  font-weight: 500;
+  font-size: 15px;
+}
+
+#app.collapsed .tab {
+  padding: 16px 0;
+  border-bottom: 1px solid #2f3336;
+}
+
+.tab:hover {
+  background-color: rgba(231, 233, 234, 0.1);
+}
+
+.tab.active {
+  color: #e7e9ea;
+  position: relative;
+}
+
+/* Active indicator line */
+.tab.active::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  width: 56px;
+  height: 4px;
+  background-color: #1d9bf0;
+  border-radius: 9999px;
+}
+
+#app.collapsed .tab.active::after {
+  width: 4px;
+  height: 20px;
+  right: 0;
+  bottom: auto;
+}
+
+.tab-icon-collapsed {
+  display: none;
+}
+
+#app.collapsed .tab-icon-collapsed {
+  display: block;
+  font-weight: 700;
+  font-size: 18px;
+}
+
+/* Reply View Structure */
+.reply-view {
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.reply-title {
+  font-size: 24px;
+  font-weight: 800;
+  margin: 0 0 8px 0;
+  color: #e7e9ea;
+}
+
+/* Card Component */
+.card {
+  background-color: #16181c;
+  border: 1px solid #2f3336;
+  border-radius: 16px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  position: relative;
+  /* For absolute positioning of arrow */
+  transition: background-color 0.2s;
+  cursor: pointer;
+}
+
+.card:hover {
+  background-color: #1c1f23;
+  /* Subtle hover effect on card bg */
+}
+
+.card-header {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.card-header-top {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.card-title {
+  font-size: 15px;
+  font-weight: 700;
+  color: #e7e9ea;
+}
+
+.badge {
+  font-size: 11px;
+  padding: 2px 8px;
+  border-radius: 4px;
+  background-color: #2f3336;
+  color: #9ca3af;
+  font-weight: 500;
+}
+
+.card-time {
+  font-size: 13px;
+  color: #71767b;
+}
+
+.card-body {
+  font-size: 14px;
+  line-height: 1.5;
+  color: #e7e9ea;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.card-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 4px;
+}
+
+.action-btn {
+  flex: 1;
+  padding: 10px 0;
+  border-radius: 9999px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.2s;
+  border: 1px solid transparent;
+  font-family: inherit;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.action-btn.primary {
+  background-color: #1d9bf0;
+  color: #ffffff;
+}
+
+.action-btn.primary:hover {
+  background-color: #1a8cd8;
+}
+
+.action-btn.secondary {
+  background-color: transparent;
+  border: 1px solid #536471;
+  color: #1d9bf0;
+}
+
+.action-btn.secondary:hover {
+  background-color: rgba(29, 155, 240, 0.1);
+}
+
+/* Reply Arrow Animation */
+.reply-arrow {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  opacity: 0;
+  transform: translate(-10px, 10px);
+  /* Start lower-left */
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  color: #71767b;
+  pointer-events: none;
+}
+
+.card:hover .reply-arrow {
+  opacity: 1;
+  transform: translate(0, 0);
+  color: #1d9bf0;
+  /* Turn blue on hover */
+}
+
+/* Watch View Styles */
+.watch-view {
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.watch-title {
+  font-size: 24px;
+  font-weight: 800;
+  margin: 0;
+  color: #e7e9ea;
+}
+
+.watch-section-header {
+  margin-bottom: 12px;
+  display: flex;
+  justify-content: center;
+}
+
+/* Custom header label for Watch sections (overrides generic badge if needed, or we use a new class) */
+.watch-section-label {
+  font-size: 16px;
+  font-weight: 800;
+  color: #e7e9ea;
+  text-transform: capitalize;
+  background: none;
+  padding: 0;
+}
+
+.watch-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.watch-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px;
+  background-color: #16181c;
+  border: 1px solid #2f3336;
+  border-radius: 16px;
+  cursor: pointer;
+  /* Interactive feel */
+  overflow: hidden;
+  /* Ensure slider doesn't overflow if tweaked */
+}
+
+.watch-controls {
+  display: flex;
+  align-items: center;
+  position: relative;
+}
+
+.watch-arrow {
+  position: absolute;
+  right: 0;
+  opacity: 0;
+  transform: translateX(10px);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  color: #71767b;
+  display: flex;
+  pointer-events: none;
+}
+
+/* Toggle transition update */
+.toggle-switch {
+  /* ... existing styles ... */
+  transition: background-color 0.2s, transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  /* Ensure z-index is higher so it's clickable, though we are moving it */
+  position: relative;
+  z-index: 2;
+}
+
+/* Hover Effects */
+.watch-item:hover .toggle-switch {
+  transform: translateX(-24px);
+}
+
+.watch-item:hover .watch-arrow {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.watch-name {
+  font-weight: 700;
+  font-size: 15px;
+  color: #e7e9ea;
+}
+
+/* Custom Checkbox as Toggle */
+.toggle-switch {
+  appearance: none;
+  width: 40px;
+  height: 24px;
+  background-color: #2f3336;
+  border-radius: 9999px;
+  position: relative;
+  cursor: pointer;
+  outline: none;
+  border: none;
+  transition: background-color 0.2s;
+  /* Visual alignment fix */
+  margin: 0;
+  transition: background-color 0.2s, transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.toggle-switch:checked {
+  background-color: #1d9bf0;
+  /* X Blue */
+}
+
+/* Toggle circle */
+.toggle-switch::after {
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 20px;
+  height: 20px;
+  background-color: #ffffff;
+  border-radius: 50%;
+  transition: transform 0.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+}
+
+.toggle-switch:checked::after {
+  transform: translateX(16px);
+}
+
+/* Add Button (Dashed) */
+.add-btn {
+  width: 100%;
+  padding: 12px;
+  margin-top: 8px;
+  background: transparent;
+  border: 1px dashed #2f3336;
+  border-radius: 12px;
+  color: #71767b;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s, border-color 0.2s;
+}
+
+.add-btn:hover {
+  background: rgba(239, 243, 244, 0.05);
+  border-color: #536471;
+  color: #e7e9ea;
+}
